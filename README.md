@@ -45,16 +45,15 @@ MyCase (optional)
 - **Python 3.10+**
 - `pdftotext` from [poppler](https://poppler.freedesktop.org/) — recommended
   primary extractor. On macOS: `brew install poppler`
-- Python packages: `requests`, `pdfplumber`, `playwright` (step 0), and `ddgs`
-  (web search in step 5). The legacy `duckduckgo-search` import is also
-  accepted as a fallback.
+- Python packages pinned in [requirements.txt](requirements.txt): `requests`,
+  `pdfplumber`, `playwright` (step 0), and `ddgs` (web search in step 5). The
+  legacy `duckduckgo-search` import is also accepted as a fallback.
 - For PDF export: `pandoc` and a LuaLaTeX engine (TeX Live), including the
-  `emoji` LaTeX package. `scripts/emoji_header.tex` currently selects the
-  `Apple Color Emoji` font, so PDF export assumes that macOS font is
-  installed.
+  `emoji` LaTeX package and an installed color emoji font. The package
+  auto-detects Apple Color Emoji, Segoe UI Emoji, or Noto Color Emoji.
 
 ```bash
-python -m pip install requests pdfplumber playwright ddgs
+python -m pip install -r requirements.txt
 playwright install chromium
 ```
 
@@ -88,9 +87,8 @@ The LLM settings can point at any OpenAI-compatible chat-completions endpoint
 
 Lookup order: `config.local.json` → environment variable → hardcoded default.
 Supported environment variables are `LLM_MODEL`, `LLM_BASE_URL`, `LLM_API_KEY`,
-and `SEMANTIC_SCHOLAR_API_KEY`. The loader maps config key `llm.api_key` to
-`LLM_API_KEY`; it does not read `OPENAI_API_KEY`, despite that name appearing
-in a few CLI error messages.
+and `SEMANTIC_SCHOLAR_API_KEY`. For `llm.api_key`, `OPENAI_API_KEY` is also
+accepted as a fallback when `LLM_API_KEY` is unset.
 
 ## Usage
 
@@ -264,10 +262,6 @@ PYTHONPATH="." python scripts/export_reports_pdf.py reports/example_thesis.md
 file or a directory (all `*.md` files directly inside it). Passing several
 files is not supported. Outputs are `results_summary.csv`, `reports/{stem}.md`,
 and matching `.pdf` files beside each Markdown report.
-
-Note: `generate_summary_csv.py` currently does not include a
-`not_a_reference` column in its CSV totals; `generate_per_thesis_reports.py`
-does show that category.
 
 ### Full pipeline
 

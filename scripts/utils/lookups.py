@@ -21,7 +21,7 @@ SEMANTIC_SCHOLAR_BATCH = "https://api.semanticscholar.org/graph/v1/paper/batch"
 
 # Polite pool: identify ourselves
 HEADERS = {
-    "User-Agent": "ReferenceChecker/1.0 (mailto:reference-checker@example.com)"
+    "User-Agent": "ReferenceChecker/1.0 (mailto:k.ohori@tudelft.nl)"
 }
 
 _SS_API_KEY = None

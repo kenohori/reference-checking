@@ -11,6 +11,7 @@ reference-checking/
 ├── LICENSE                   # MIT License
 ├── .gitignore                # Ignores extracted/, theses/, search_cache/, *config.local.json, *.log
 ├── config.example.json       # Example config (committed)
+├── requirements.txt          # Pinned direct Python dependencies
 ├── config.local.json         # API keys & model settings (gitignored)
 ├── omlx.config.local.json    # OMLX-specific config (gitignored)
 ├── results_summary.csv       # Generated: per-thesis verdict counts (gitignored)
@@ -89,8 +90,9 @@ and builds `theses_index.csv`.
   switches to newest thesis-like PDF across *all* categories
   (`pick_latest_file()`), since in-progress cases have no final deliverable —
   the most recent draft (midterm/greenlight/proposal) is the one to check.
-- Requires `playwright` (`pip install playwright && playwright install chromium`),
-  `requests`, and `pdftotext` (poppler) for the content check.
+- Requires the packages in `requirements.txt` (including `playwright` and
+  `requests`; run `pip install -r requirements.txt` and
+  `playwright install chromium`) and `pdftotext` (poppler) for the content check.
 
 ### 1. pdftotext -layout over pdfplumber
 
@@ -411,7 +413,7 @@ package can break at `/ . - _` etc. Code spans without URLs are untouched.
 
 ### 18. Shared config loader
 
-`scripts/utils/config.py` provides a `get(key, default)` function with dotted key access (e.g. `get("llm.api_key")`). Lookup order: `config.local.json` → env var (e.g. `LLM_API_KEY`) → default value. Used by all scripts that need API keys or model settings.
+`scripts/utils/config.py` provides a `get(key, default)` function with dotted key access (e.g. `get("llm.api_key")`). Lookup order: `config.local.json` → env var (e.g. `LLM_API_KEY`, or `OPENAI_API_KEY` as a fallback for `llm.api_key`) → default value. Used by all scripts that need API keys or model settings.
 
 ## Convention: Entry Points
 
@@ -446,8 +448,8 @@ Supported keys:
 }
 ```
 
-Corresponding env vars: `LLM_MODEL`, `LLM_BASE_URL`, `LLM_API_KEY`,
-`SEMANTIC_SCHOLAR_API_KEY`.
+Corresponding env vars: `LLM_MODEL`, `LLM_BASE_URL`, `LLM_API_KEY` (or
+`OPENAI_API_KEY` as a fallback), `SEMANTIC_SCHOLAR_API_KEY`.
 
 ## Common Tasks
 

@@ -23,7 +23,8 @@ Config file structure (config.local.json):
     }
 }
 
-Lookup order: config.local.json → env var (e.g. LLM_API_KEY) → default_value
+Lookup order: config.local.json → env var (e.g. LLM_API_KEY, or
+OPENAI_API_KEY for llm.api_key) → default_value
 """
 
 import json
@@ -53,7 +54,8 @@ def get(key, default=None):
     """Get a config value by dotted key.
 
     Checks config.local.json first, then the corresponding environment
-    variable (e.g. key 'llm.api_key' → env 'LLM_API_KEY'), then default.
+    variable (e.g. key 'llm.api_key' → env 'LLM_API_KEY' with
+    'OPENAI_API_KEY' as a fallback), then default.
     """
     parts = key.split(".")
     val = _load()
@@ -65,4 +67,7 @@ def get(key, default=None):
     except (KeyError, TypeError):
         pass
     env_key = key.upper().replace(".", "_")
-    return os.environ.get(env_key, default)
+    value = os.environ.get(env_key)
+    if value is None and key == "llm.api_key":
+        value = os.environ.get("OPENAI_API_KEY")
+    return default if value is None else value

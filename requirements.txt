@@ -1,0 +1,6 @@
+# Direct Python dependencies, pinned to the versions used for testing.
+# Install with: python -m pip install -r requirements.txt
+ddgs==9.14.2
+pdfplumber==0.11.9
+playwright==1.62.0
+requests==2.33.1

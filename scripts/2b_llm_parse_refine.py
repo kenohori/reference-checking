@@ -459,7 +459,7 @@ def main():
     if not api_key and not args.dry_run:
         print(
             "Error: no API key. Add llm.api_key to config.local.json "
-            "or set LLM_API_KEY environment variable"
+            "or set LLM_API_KEY / OPENAI_API_KEY environment variable"
         )
         sys.exit(1)
 

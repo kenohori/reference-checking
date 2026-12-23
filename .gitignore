@@ -17,6 +17,9 @@ results_summary.csv
 *.pyc
 *.log
 
+# Local working notes
+ISSUES.md
+
 # MyCase downloader (student personal data + browser profile + credentials)
 theses_index.csv
 ongoing_index.csv
