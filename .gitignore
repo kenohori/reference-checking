@@ -1,0 +1,28 @@
+# Specify filepatterns you want git to ignore.
+
+extracted
+parsed
+lookups
+assessments
+benchmark
+search_cache
+theses
+ongoing
+others
+slides
+reports
+*config.local.json
+results_summary.csv
+.DS_Store
+*.pyc
+*.log
+
+# MyCase downloader (student personal data + browser profile + credentials)
+theses_index.csv
+ongoing_index.csv
+mycase_session.json
+mycase_profile
+mycase_probe
+
+# Python
+__pycache__/

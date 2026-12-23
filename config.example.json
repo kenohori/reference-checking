@@ -1,0 +1,10 @@
+{
+    "llm": {
+        "model": "gpt-4o-mini",
+        "base_url": "https://api.openai.com/v1",
+        "api_key": "sk-your-key-here"
+    },
+    "semantic_scholar": {
+        "api_key": "your-ss-api-key-here"
+    }
+}
